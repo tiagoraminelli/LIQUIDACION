@@ -6,7 +6,9 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=yes"
     />
-    <title>Sistema Profesional de Liquidación de Sueldos | Argentina</title>
+    <title>
+      Sistema Profesional de Liquidación de Sueldos | Argentina + RIFL
+    </title>
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
@@ -19,30 +21,21 @@
   </head>
   <body>
     <div class="container">
-      <!-- Header -->
       <div class="header">
         <div class="header-badge">
           <span class="material-icons">gavel</span>
-          Ley de Contrato de Trabajo N° 20.744
+          Ley de Contrato de Trabajo N° 20.744 + RIFL
         </div>
         <h1>Sistema Profesional de Liquidación de Sueldos</h1>
-        <p>
-          Gestión integral de remuneraciones | Aportes y Contribuciones según
-          normativa argentina
-        </p>
+        <p>Régimen General | Nuevo RIFL | Costo Empresario</p>
       </div>
 
-      <!-- Tabs -->
       <div class="tabs">
-        <button class="tab-btn active" onclick="cambiarTab('mensual')">
+        <button class="tab-btn active" data-tab="mensual">
           <span class="material-icons">calendar_month</span>
           Liquidación Mensual
         </button>
-        <button class="tab-btn" onclick="cambiarTab('despido')">
-          <span class="material-icons">warning</span>
-          Liquidación Final (Despido)
-        </button>
-        <button class="tab-btn" onclick="cambiarTab('recibo')">
+        <button class="tab-btn" data-tab="recibo">
           <span class="material-icons">receipt</span>
           Vista Previa Recibo
         </button>
@@ -54,8 +47,7 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">business</span>
-              Datos del Empleador
+              <span class="material-icons">business</span> Datos del Empleador
             </h2>
           </div>
           <div class="form-grid">
@@ -64,24 +56,19 @@
               <input
                 type="text"
                 id="razonSocial"
-                value="Mi Empresa S.A."
-                placeholder="Razón Social"
+                value="Latín América Postal S.A."
               />
             </div>
             <div class="form-group">
               <label>CUIT Empleador</label>
-              <input
-                type="text"
-                id="cuitEmpleador"
-                placeholder="30-12345678-9"
-              />
+              <input type="text" id="cuitEmpleador" value="30-66315061-4" />
             </div>
             <div class="form-group">
               <label>Dirección</label>
               <input
                 type="text"
                 id="direccionEmpleador"
-                placeholder="Dirección"
+                value="Neuquen 2915, CABA"
               />
             </div>
             <div class="form-group">
@@ -89,7 +76,7 @@
               <input
                 type="text"
                 id="actividad"
-                placeholder="Ej: Servicio de Correo Postal"
+                value="Servicio de Correo Postal"
               />
             </div>
           </div>
@@ -99,99 +86,53 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">assignment_ind</span>
-              Datos del Empleado
+              <span class="material-icons">assignment_ind</span> Datos del
+              Empleado
             </h2>
             <span class="required-badge">Campos obligatorios *</span>
           </div>
           <div class="form-grid">
             <div class="form-group">
               <label>Legajo</label>
-              <input type="text" id="legajo" placeholder="Ej: 4031" />
+              <input type="text" id="legajo" value="4031" />
             </div>
             <div class="form-group">
               <label>Nombre Completo *</label>
               <input
                 type="text"
                 id="nombre"
-                placeholder="Ej: APELLIDO, NOMBRE"
+                value="PEREYRA, LEON MARTIN SIRIO"
               />
             </div>
             <div class="form-group">
-              <label>CUIL / CUIT *</label>
-              <input type="text" id="cuil" placeholder="Ej: xx-xxxxxxxx-x" />
+              <label>CUIL *</label>
+              <input type="text" id="cuil" value="20-42444224-4" />
             </div>
             <div class="form-group">
-              <label>Fecha de Ingreso</label>
-              <input type="date" id="fechaIngreso" />
+              <label>Fecha Ingreso</label>
+              <input type="date" id="fechaIngreso" value="2024-03-02" />
             </div>
             <div class="form-group">
-              <label>Cargo / Jerarquía *</label>
-              <input
-                type="text"
-                id="cargo"
-                placeholder="Ej: Cargo jerárquico o función principal"
-              />
+              <label>Cargo *</label>
+              <input type="text" id="cargo" value="Lecturista Litoral Gas" />
             </div>
             <div class="form-group">
-              <label>Tarea Específica</label>
-              <input
-                type="text"
-                id="tarea"
-                placeholder="Ej: Tarea Específica (si aplica)"
-              />
-            </div>
-          </div>
-        </div>
-
-        <!-- Convenio Colectivo -->
-        <div class="card">
-          <div class="card-header">
-            <h2>
-              <span class="material-icons">gavel</span>
-              Convenio Colectivo (Opcional)
-            </h2>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Sindicato</label>
+              <label>Sindicato / CCT</label>
               <input
                 type="text"
                 id="sindicato"
-                value=""
-                placeholder="Ej: Unión Obreros de la Construcción"
+                value="Unión Obreros de la Construcción"
               />
             </div>
-            <div class="form-group">
-              <label>Obra Social</label>
-              <input
-                type="text"
-                id="obraSocialNombre"
-                value=""
-                placeholder="Ej: OSDE"
-              />
-            </div>
-            <div class="form-group">
-              <label>CCT</label>
-              <input
-                type="text"
-                id="cct"
-                value=""
-                placeholder="Ej: CCT 76/75 - Construcción"
-              />
-            </div>
-            <div class="form-group">
-              <label>Categoría</label>
-              <input type="text" id="categoria" placeholder="Ej: Oficial" />
-            </div>
-            <div class="form-group">
-              <label>Contratación</label>
-              <input
-                type="text"
-                id="contratacion"
-                placeholder="Ej: Personal de la Construcción Ley 22.250"
-              />
-            </div>
+          </div>
+          <div class="checkbox-group">
+            <label
+              ><input type="checkbox" id="aplicaRifl" checked /> ✅ Aplicar
+              RIFL</label
+            >
+            <label
+              ><input type="checkbox" id="esPyme" checked /> 🏢 Es PyME</label
+            >
           </div>
         </div>
 
@@ -199,30 +140,25 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">schedule</span>
-              Horas Trabajadas
+              <span class="material-icons">schedule</span> Horas Trabajadas
             </h2>
           </div>
           <div class="form-grid">
             <div class="form-group">
               <label>Valor Hora ($)</label>
               <input type="number" id="valorHora" value="4773" step="1" />
-              <small>Valor por hora normal</small>
             </div>
             <div class="form-group">
-              <label>Horas Normales (Cód. 3199)</label>
-              <input type="number" id="horasNormales" value="0" step="1" />
-              <small>Horas trabajadas en días hábiles</small>
+              <label>Horas Normales</label>
+              <input type="number" id="horasNormales" value="99" step="1" />
             </div>
             <div class="form-group">
-              <label>Horas Ausentes (Cód. 349)</label>
-              <input type="number" id="horasAusentes" value="0" step="1" />
-              <small>Horas no trabajadas sin justificar</small>
+              <label>Horas Ausentes</label>
+              <input type="number" id="horasAusentes" value="9" step="1" />
             </div>
             <div class="form-group">
-              <label>Horas Feriado (Cód. 399)</label>
-              <input type="number" id="horasFeriado" value="0" step="1" />
-              <small>Horas trabajadas en feriados</small>
+              <label>Horas Feriado</label>
+              <input type="number" id="horasFeriado" value="9" step="1" />
             </div>
           </div>
         </div>
@@ -231,18 +167,17 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">calculate</span>
-              Conceptos Remunerativos
+              <span class="material-icons">calculate</span> Conceptos
+              Remunerativos
             </h2>
           </div>
           <div class="form-grid">
             <div class="form-group">
               <label>Antigüedad (años)</label>
               <input type="number" id="antiguedad" value="0" step="1" min="0" />
-              <small>1% adicional por año</small>
             </div>
             <div class="form-group">
-              <label>Horas Extras 50%</label>
+              <label>Horas Extra 50%</label>
               <input
                 type="number"
                 id="horasExtra50"
@@ -250,10 +185,9 @@
                 step="1"
                 min="0"
               />
-              <small>Días hábiles</small>
             </div>
             <div class="form-group">
-              <label>Horas Extras 100%</label>
+              <label>Horas Extra 100%</label>
               <input
                 type="number"
                 id="horasExtra100"
@@ -261,17 +195,19 @@
                 step="1"
                 min="0"
               />
-              <small>Feriados / Nocturnas</small>
             </div>
             <div class="form-group">
               <label>Comisiones ($)</label>
               <input type="number" id="comisiones" value="0" step="1000" />
-              <small>Remunerativo</small>
             </div>
             <div class="form-group">
-              <label>Concepto de aumentos ($)</label>
-              <input type="number" id="riesgoElectrico" value="0" step="100" />
-              <small>Adicional por tareas especificas</small>
+              <label>Adicional ($)</label>
+              <input
+                type="number"
+                id="riesgoElectrico"
+                value="64435.5"
+                step="100"
+              />
             </div>
             <div class="form-group">
               <label>Presentismo (%)</label>
@@ -283,7 +219,6 @@
                 min="0"
                 max="10"
               />
-              <small>Máximo 10% por mes</small>
             </div>
           </div>
         </div>
@@ -292,80 +227,29 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">attach_money</span>
-              Conceptos No Remunerativos
+              <span class="material-icons">attach_money</span> Conceptos No
+              Remunerativos
             </h2>
             <span class="badge">No tributan aportes</span>
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label>Suma Extraord. No Remun. (Cód. 4098) ($)</label>
+              <label>Suma No Remun. ($)</label>
               <input
                 type="number"
                 id="sumaExtraordinaria"
-                value="0"
+                value="134100"
                 step="1000"
               />
             </div>
             <div class="form-group">
-              <label>Adicional Convencional (Cód. 4199) ($)</label>
+              <label>Adicional Convencional ($)</label>
               <input
                 type="number"
                 id="adicionalConvencional"
-                value="0"
+                value="20115"
                 step="100"
               />
-            </div>
-            <div class="form-group">
-              <label>Asignación Familiar por Hijo ($)</label>
-              <input
-                type="number"
-                id="asignacionFamiliar"
-                value="0"
-                step="1000"
-              />
-            </div>
-            <div class="form-group">
-              <label>Ayuda Escolar ($)</label>
-              <input type="number" id="ayudaEscolar" value="0" step="1000" />
-            </div>
-            <div class="form-group">
-              <label>Viáticos ($)</label>
-              <input type="number" id="viaticos" value="0" step="500" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Ausencias -->
-        <div class="card">
-          <div class="card-header">
-            <h2>
-              <span class="material-icons">event_busy</span>
-              Ausencias
-            </h2>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Días no trabajados</label>
-              <input
-                type="number"
-                id="diasNoTrabajados"
-                value="0"
-                step="1"
-                min="0"
-              />
-              <small>Injustificados</small>
-            </div>
-            <div class="form-group">
-              <label>Días licencia enfermedad</label>
-              <input
-                type="number"
-                id="diasEnfermedad"
-                value="0"
-                step="1"
-                min="0"
-              />
-              <small>Pago reducido 75% después del 2° día</small>
             </div>
           </div>
         </div>
@@ -373,48 +257,35 @@
         <!-- Descuentos -->
         <div class="card">
           <div class="card-header">
-            <h2>
-              <span class="material-icons">receipt</span>
-              Descuentos
-            </h2>
+            <h2><span class="material-icons">receipt</span> Descuentos</h2>
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label>Cuota Sindical X (%)</label>
+              <label>Cuota Sindical (%)</label>
               <input
                 type="number"
                 id="porcentajeSindical"
-                value="0"
-                step="0.5"
-                min=""
-                max="5"
-                placeholder="OUCRA 2,5%"
-              />
-              <small>Porcentaje sindical especial (Cód. 2165)</small>
-            </div>
-            <div class="form-group">
-              <label>Seguro de Vida (Cód. 2166) ($)</label>
-              <input type="number" id="seguroVida" value="0" step="100" />
-              <small>Monto fijo</small>
-            </div>
-            <div class="form-group">
-              <label>Cuota Solidaria (%)</label>
-              <input
-                type="number"
-                id="cuotaSolidaria"
-                value="0"
+                value="2.5"
                 step="0.5"
                 min="0"
-                max="3"
+                max="5"
               />
-              <small>Aporte adicional sindical</small>
             </div>
             <div class="form-group">
-              <label>Adelanto / Préstamo (Cód. 5001) ($)</label>
-              <input type="number" id="prestamo" value="0" step="1000" />
+              <label>Seguro de Vida ($)</label>
+              <input
+                type="number"
+                id="seguroVida"
+                value="14749.86"
+                step="100"
+              />
             </div>
             <div class="form-group">
-              <label>Embargo Judicial (%)</label>
+              <label>Préstamo ($)</label>
+              <input type="number" id="prestamo" value="200000" step="1000" />
+            </div>
+            <div class="form-group">
+              <label>Embargo (%)</label>
               <input
                 type="number"
                 id="embargo"
@@ -423,7 +294,6 @@
                 min="0"
                 max="20"
               />
-              <small>Sobre sueldo neto</small>
             </div>
           </div>
         </div>
@@ -432,13 +302,13 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">account_balance</span>
-              Datos Bancarios y Pago
+              <span class="material-icons">account_balance</span> Datos
+              Bancarios y Pago
             </h2>
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label>Banco de Depósito</label>
+              <label>Banco</label>
               <input
                 type="text"
                 id="bancoDeposito"
@@ -446,7 +316,7 @@
               />
             </div>
             <div class="form-group">
-              <label>Lugar de Pago</label>
+              <label>Lugar Pago</label>
               <input type="text" id="lugarPago" value="Prov. Santa Fe" />
             </div>
             <div class="form-group">
@@ -454,140 +324,24 @@
               <input type="text" id="periodo" value="03/2026" />
             </div>
             <div class="form-group">
-              <label>Fecha de Pago</label>
+              <label>Fecha Pago</label>
               <input type="date" id="fechaPago" value="2026-04-08" />
             </div>
             <div class="form-group">
-              <label>Forma de Pago</label>
+              <label>Forma Pago</label>
               <select id="formaPago">
-                <option value="Depositado en cuenta">
-                  Depositado en cuenta bancaria
-                </option>
-                <option value="Efectivo">Efectivo</option>
-                <option value="Cheque">Cheque</option>
+                <option>Depositado en cuenta</option>
+                <option>Efectivo</option>
+                <option>Cheque</option>
               </select>
             </div>
           </div>
-            <!-- Botones -->
-        <div class="button-group">
-          <button onclick="agregarEmpleado()" class="btn-primary">
-            <span class="material-icons">save</span>
-            Guardar y Calcular Liquidación
-          </button>
-          <button onclick="limpiarFormulario()" class="btn-secondary">
-            <span class="material-icons">clear</span>
-            Limpiar Formulario
-          </button>
-        </div>
-        </div>
-
-      
-        
-      </div>
-
-      <!-- Panel de Liquidación Final (Despido) -->
-      <div id="tabDespido" class="tab-content">
-        <div class="card">
-          <div class="card-header">
-            <h2>
-              <span class="material-icons">gavel</span>
-              Datos del Despido
-            </h2>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Nombre del Empleado *</label>
-              <input
-                type="text"
-                id="despidoNombre"
-                placeholder="Nombre completo"
-              />
-            </div>
-            <div class="form-group">
-              <label>Cargo *</label>
-              <input type="text" id="despidoCargo" placeholder="Cargo" />
-            </div>
-            <div class="form-group">
-              <label>Sueldo Mensual ($) *</label>
-              <input
-                type="number"
-                id="despidoSueldo"
-                placeholder="Sueldo base"
-              />
-            </div>
-            <div class="form-group">
-              <label>Antigüedad (años) *</label>
-              <input
-                type="number"
-                id="despidoAntiguedad"
-                value="0"
-                step="1"
-                min="0"
-              />
-            </div>
-            <div class="form-group">
-              <label>Mejor Sueldo del Semestre ($)</label>
-              <input
-                type="number"
-                id="despidoMejorSueldo"
-                placeholder="Para SAC"
-              />
-            </div>
-            <div class="form-group">
-              <label>Días de Vacaciones No Gozadas</label>
-              <input
-                type="number"
-                id="despidoVacaciones"
-                value="0"
-                step="1"
-                min="0"
-              />
-            </div>
-            <div class="form-group">
-              <label>Días trabajados en el mes actual</label>
-              <input
-                type="number"
-                id="despidoDiasTrabajados"
-                value="0"
-                step="1"
-                min="0"
-                max="30"
-              />
-            </div>
-            <div class="form-group">
-              <label>Fecha de Despido</label>
-              <input type="date" id="despidoFecha" />
-            </div>
-          </div>
-          <div class="checkbox-group">
-            <label>
-              <input type="checkbox" id="despidoSinPreaviso" />
-              Despido sin preaviso
-            </label>
-            <label>
-              <input type="checkbox" id="despidoFaltaPago" />
-              Falta de pago de indemnizaciones (Art. 2 Ley 25.323)
-            </label>
-          </div>
           <div class="button-group">
-            <button onclick="calcularDespido()" class="btn-primary">
-              <span class="material-icons">calculate</span>
-              Calcular Liquidación Final
+            <button id="btnGuardar" class="btn-primary">
+              💾 Guardar y Calcular
             </button>
-            <button onclick="limpiarDespido()" class="btn-secondary">
-              <span class="material-icons">clear</span>
-              Limpiar
-            </button>
+            <button id="btnLimpiar" class="btn-secondary">🗑 Limpiar</button>
           </div>
-        </div>
-        <div id="resultadoDespido" class="card" style="display: none">
-          <div class="card-header">
-            <h2>
-              <span class="material-icons">receipt</span>
-              Resultado de Liquidación Final
-            </h2>
-          </div>
-          <div id="despidoDetalle"></div>
         </div>
       </div>
 
@@ -596,33 +350,25 @@
         <div class="card">
           <div class="card-header">
             <h2>
-              <span class="material-icons">receipt</span>
-              Vista Previa del Recibo de Sueldo
+              <span class="material-icons">receipt</span> Vista Previa del
+              Recibo
             </h2>
-            <button
-              onclick="imprimirRecibo()"
-              class="btn-primary"
-              style="padding: 0.5rem 1rem"
-            >
-              <span class="material-icons">print</span>
-              Imprimir Recibo
+            <button id="btnImprimir" class="btn-primary">
+              🖨 Imprimir Recibo
             </button>
           </div>
           <div id="vistaPreviaRecibo" class="recibo-container">
             <p style="text-align: center; color: #999; padding: 40px">
-              Seleccione un empleado de la lista para ver su recibo
+              Seleccione un empleado de la lista
             </p>
           </div>
         </div>
       </div>
 
       <!-- Tabla de empleados -->
-      <div class="card" id="tablaEmpleadosContainer">
+      <div class="card">
         <div class="card-header">
-          <h2>
-            <span class="material-icons">group</span>
-            Nómina de Empleados
-          </h2>
+          <h2><span class="material-icons">group</span> Nómina de Empleados</h2>
           <span class="badge" id="empleadosCount">0 empleados</span>
         </div>
         <div class="table-container">
@@ -632,32 +378,26 @@
                 <th>Legajo</th>
                 <th>Empleado</th>
                 <th>Cargo</th>
+                <th>Régimen</th>
                 <th>Sueldo Neto</th>
                 <th>Acciones</th>
               </tr>
             </thead>
             <tbody id="listaEmpleados">
               <tr>
-                <td
-                  colspan="5"
-                  style="text-align: center; padding: 40px; color: #999"
-                >
-                  No hay empleados registrados
-                </td>
+                <td colspan="6">Cargando...</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Resumen ejecutivo -->
+      <!-- Resumen Ejecutivo -->
       <div class="executive-summary">
         <div class="summary-header">
           <h3>
-            <span class="material-icons">analytics</span>
-            Resumen Ejecutivo
+            <span class="material-icons">analytics</span> Resumen Ejecutivo
           </h3>
-          <span class="period">Período actual</span>
         </div>
         <div class="summary-stats">
           <div class="stat-card">
@@ -665,121 +405,157 @@
             <div class="stat-value" id="totalEmpleados">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Masa Bruta Total</div>
+            <div class="stat-label">Masa Bruta</div>
             <div class="stat-value" id="totalBruto">$0</div>
-            <div class="stat-sub">Base de cálculo</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Total Aportes</div>
+            <div class="stat-label">Total Descuentos</div>
             <div class="stat-value" id="totalDescuentos">$0</div>
-            <div class="stat-sub">Empleado</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">Masa Neta</div>
             <div class="stat-value" id="totalNeto">$0</div>
-            <div class="stat-sub">A liquidar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Costo Empresario</div>
+            <div class="stat-value" id="totalCostoEmpresario">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Ahorro RIFL</div>
+            <div class="stat-value" id="totalAhorroRifl">$0</div>
           </div>
         </div>
       </div>
 
-    <!-- Footer -->
-<footer class="info-footer">
-  <div class="footer-grid">
-    <div class="footer-item">
-      <span class="material-icons">calculate</span>
-      <strong>Base de Cálculo 2025</strong>
-      <p>Tope jubilatorio: $1.577.391,40</p>
-      <p>Mínimo no imponible Ganancias: $2.200.000</p>
-      <p>SMVyM: $156.000</p>
+      <!-- Footer -->
+      <footer class="info-footer">
+        <div class="footer-grid">
+          <div class="footer-item">
+            <span class="material-icons">calculate</span>
+            <strong>Base de Cálculo 2025</strong>
+            <p>Tope jubilatorio: $1.577.391,40</p>
+            <p>Mínimo no imponible Ganancias: $2.200.000</p>
+            <p>SMVyM: $156.000</p>
+          </div>
+          <div class="footer-item">
+            <span class="material-icons">event</span>
+            <strong>SAC - Aguinaldo</strong>
+            <p>50% del mayor sueldo del semestre</p>
+            <p>Pago: Junio y Diciembre</p>
+            <p>Proporcional por meses trabajados</p>
+          </div>
+          <div class="footer-item">
+            <span class="material-icons">gavel</span>
+            <strong>Marco Legal Aplicable</strong>
+            <p>• LCT N° 20.744 (Ley de Contrato de Trabajo)</p>
+            <p>• Ley 24.241 (SIPA - Sistema Integrado Previsional Argentino)</p>
+            <p>• Ley 19.032 (PAMI)</p>
+            <p>• Ley 25.323 (Indemnizaciones laborales)</p>
+            <p>• Convenios Colectivos de Trabajo (CCT)</p>
+          </div>
+          <div class="footer-item">
+            <span class="material-icons">calculate</span>
+            <strong>Base de Cálculo 2026</strong>
+            <p>Tope jubilatorio: $1.750.000</p>
+            <p>Salario Mínimo: $322.000</p>
+            <p>Jubilación Mínima: $380.319,31</p>
+            <p>Inflación proyectada: 9,40%</p>
+          </div>
+        </div>
+
+        <!-- Separador -->
+        <div class="footer-divider"></div>
+
+        <!-- Proyecto y contacto -->
+        <div class="footer-project">
+          <div class="footer-project-info">
+            <span class="material-icons">code</span>
+            <div>
+              <strong>Proyecto Libre y Gratuito</strong>
+              <p>
+                Este software es de código abierto, sin fines de lucro.
+                Desarrollado para facilitar la gestión de liquidación de sueldos
+                en Argentina.
+              </p>
+            </div>
+          </div>
+
+          <div class="footer-project-links">
+            <div class="footer-project-item">
+              <span class="material-icons">feedback</span>
+              <strong>¿Mejoras? ¡Son bienvenidas!</strong>
+              <p>
+                Toda sugerencia, reporte de bug o mejora se agradece
+                enormemente.
+              </p>
+            </div>
+
+            <div class="footer-contact">
+              <a
+                href="https://www.linkedin.com/in/tiago-raminelli/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
+                <span class="material-icons">linkedin</span>
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/tiagoraminelli?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
+                <span class="material-icons">code</span>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer legal -->
+        <div class="footer-disclaimer">
+          <span class="material-icons">info_outline</span>
+          <p>
+            <strong>Nota importante:</strong> Este sistema es una herramienta de
+            ayuda y cálculo estimativo. No reemplaza el asesoramiento de un
+            profesional contable o laboral. Los montos y descuentos pueden
+            variar según convenios colectivos, jurisdicciones y normativas
+            vigentes. Se recomienda siempre verificar los cálculos con un
+            especialista matriculado.
+          </p>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-copyright">
+          <p>
+            Sistema de Liquidación de Sueldos - Argentina © 2025 | Desarrollado
+            con ❤️ para la comunidad
+          </p>
+        </div>
+      </footer>
     </div>
-    <div class="footer-item">
-      <span class="material-icons">event</span>
-      <strong>SAC - Aguinaldo</strong>
-      <p>50% del mayor sueldo del semestre</p>
-      <p>Pago: Junio y Diciembre</p>
-      <p>Proporcional por meses trabajados</p>
-    </div>
-    <div class="footer-item">
-      <span class="material-icons">gavel</span>
-      <strong>Marco Legal Aplicable</strong>
-      <p>• LCT N° 20.744 (Ley de Contrato de Trabajo)</p>
-      <p>• Ley 24.241 (SIPA - Sistema Integrado Previsional Argentino)</p>
-      <p>• Ley 19.032 (PAMI)</p>
-      <p>• Ley 25.323 (Indemnizaciones laborales)</p>
-      <p>• Convenios Colectivos de Trabajo (CCT)</p>
-    </div>
-  </div>
-
-  <!-- Separador -->
-  <div class="footer-divider"></div>
-
-  <!-- Proyecto y contacto -->
-  <div class="footer-project">
-    <div class="footer-project-info">
-      <span class="material-icons">code</span>
-      <div>
-        <strong>Proyecto Libre y Gratuito</strong>
-        <p>Este software es de código abierto, sin fines de lucro. Desarrollado para facilitar la gestión de liquidación de sueldos en Argentina.</p>
-      </div>
-    </div>
-
-    <div class="footer-project-links">
-      <div class="footer-project-item">
-        <span class="material-icons">feedback</span>
-        <strong>¿Mejoras? ¡Son bienvenidas!</strong>
-        <p>Toda sugerencia, reporte de bug o mejora se agradece enormemente.</p>
-      </div>
-
-      <div class="footer-contact">
-        <a href="https://www.linkedin.com/in/tiago-raminelli/" target="_blank" rel="noopener noreferrer" class="footer-link">
-          <span class="material-icons">linkedin</span>
-          LinkedIn
-        </a>
-        <a href="https://github.com/tiagoraminelli?tab=repositories" target="_blank" rel="noopener noreferrer" class="footer-link">
-          <span class="material-icons">code</span>
-          GitHub
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Disclaimer legal -->
-  <div class="footer-disclaimer">
-    <span class="material-icons">info_outline</span>
-    <p>
-      <strong>Nota importante:</strong> Este sistema es una herramienta de ayuda y cálculo estimativo. 
-      No reemplaza el asesoramiento de un profesional contable o laboral. 
-      Los montos y descuentos pueden variar según convenios colectivos, jurisdicciones y normativas vigentes. 
-      Se recomienda siempre verificar los cálculos con un especialista matriculado.
-    </p>
-  </div>
-
-  <!-- Copyright -->
-  <div class="footer-copyright">
-    <p>Sistema de Liquidación de Sueldos - Argentina © 2025 | Desarrollado con ❤️ para la comunidad</p>
-  </div>
-</footer>
 
     <!-- Modal -->
     <div id="modal" class="modal">
       <div class="modal-content">
         <div class="modal-header">
-          <span class="close" onclick="cerrarModal()">&times;</span>
-          <h3>Liquidación Detallada</h3>
+          <span class="close" id="closeModal">&times;</span>
+          <h3>Detalle Liquidación + Costo Empresario</h3>
         </div>
         <div id="detalleLiquidacion"></div>
         <div class="modal-footer">
-          <button onclick="cerrarModal()" class="btn-secondary">Cerrar</button>
-          <button onclick="imprimirDetalle()" class="btn-primary">
-            <span class="material-icons">print</span>
-            Imprimir
-          </button>
+          <button id="btnCerrarModal" class="btn-secondary">Cerrar</button>
         </div>
       </div>
     </div>
 
-    <script src="data.js"></script>
-    <script src="utils.js"></script>
-    <script src="app.js"></script>
+    <script src="constants.js"></script>
+    <script src="validators.js"></script>
+    <script src="calculators.js"></script>
+    <script src="store.js"></script>
+    <script src="dom.js"></script>
+    <script src="reciboView.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>

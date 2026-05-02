@@ -1,3 +1,19 @@
+// ==================== CONSTANTES (Ley Argentina + RIFL) ====================
+const TOPE_JUBILATORIO = 1750000; // Actualizado 2026
+
+// Aportes del empleado (descuentos)
+const PORC_JUBILACION = 0.11; // 11% - SIPA
+const PORC_OBRA_SOCIAL = 0.03; // 3% - Ley 23.660
+const PORC_LEY_19032 = 0.03; // 3% - Aporte adicional a obras sociales (Ley 19.032)
+// NOTA: El PAMI NO se descuenta a empleados activos. Solo aplica a jubilados.
+
+// Contribuciones patronales (costo empresa)
+const CONTRIBUCION_PATRONAL_GENERAL = 0.275; // 27.5%
+const CONTRIBUCION_PATRONAL_RIFL = 0.15; // 15% nuevo régimen
+const FAL_GENERAL = 0.01; // 1% Fondo Asistencia Laboral
+const FAL_PYME = 0.025; // 2.5% para PyMEs
+
+// ==================== DATOS INICIALES ====================
 let empleados = [];
 
 const empleadosEjemplo = [
@@ -21,7 +37,7 @@ const empleadosEjemplo = [
     valorHora: 4773,
     horasNormales: 99,
     horasAusentes: 9,
-    horasFeriado: 9,
+    horasFeriado: 0,
     antiguedad: 0,
     horasExtra50: 0,
     horasExtra100: 0,
@@ -45,9 +61,12 @@ const empleadosEjemplo = [
     periodo: "03/2026",
     fechaPago: "2026-04-08",
     formaPago: "Depositado en cuenta",
+    aplicaRifl: true,
+    esPyme: true,
   },
 ];
 
+// Inicializar localStorage
 if (!localStorage.getItem("empleados")) {
   empleados = empleadosEjemplo;
   localStorage.setItem("empleados", JSON.stringify(empleados));
